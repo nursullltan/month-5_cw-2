@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.title }}</title>
+</head>
+<body>
+    <h1>{{ movie.title }}</h1>
+    <p><strong>Жанр:</strong> {{ movie.genre.name }}</p>
+    <p><strong>Категории:</strong> 
+        {% for cat in movie.categories.all %} {{ cat.name }}{% if not forloop.last %}, {% endif %} {% endfor %}
+    </p>
+    <p><strong>Дата выхода:</strong> {{ movie.release_date }}</p>
+    <p><strong>Описание:</strong></p>
+    <p>{{ movie.description }}</p>
+    
+    <hr>
+    <a href="{% url 'movie_list' %}">Назад к списку</a>
+</body>
+</html>

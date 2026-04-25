@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Сохранение фильма</title>
+</head>
+<body>
+    <h1>{% if object %}Редактирование{% else %}Добавление{% endif %} фильма</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+    <br>
+    <a href="{% url 'movie_list' %}">Отмена</a>
+</body>
+</html>
